@@ -1,0 +1,107 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to (re)build and release, e.g. 0.9.3'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  SYSTEM_ID: pf2e-remaster
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve tag
+        id: tag
+        run: echo "tag=${{ inputs.tag || github.ref_name }}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.tag.outputs.tag }}
+
+      - name: Verify versions and download URL
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+
+          manifest_version=$(jq -r '.version' manifest.json)
+          system_version=$(jq -r '.version' system.json)
+          manifest_id=$(jq -r '.id' manifest.json)
+          download=$(jq -r '.download' manifest.json)
+          expected_download="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${SYSTEM_ID}.system"
+
+          fail=0
+
+          if [ "$manifest_id" != "$SYSTEM_ID" ]; then
+            echo "::error file=manifest.json::id is '$manifest_id', expected '$SYSTEM_ID'"
+            fail=1
+          fi
+
+          if [ "$manifest_version" != "$TAG" ]; then
+            echo "::error file=manifest.json::version is '$manifest_version', expected '$TAG' (the tag)"
+            fail=1
+          fi
+
+          if [ "$system_version" != "$TAG" ]; then
+            echo "::error file=system.json::version is '$system_version', expected '$TAG' (the tag)"
+            fail=1
+          fi
+
+          if [ "$download" != "$expected_download" ]; then
+            echo "::error file=manifest.json::download is '$download', expected '$expected_download'"
+            fail=1
+          fi
+
+          if [ "$fail" -ne 0 ]; then
+            echo "Run tools/bump-version.sh ${TAG} to fix these files, then re-tag."
+            exit 1
+          fi
+
+          echo "Versions OK: ${TAG}"
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install development checks
+        run: python3 -m pip install -r requirements-dev.txt
+
+      - name: Validate system definitions and public content
+        run: python3 tools/eplus_dev.py check --json
+
+      - name: Build ${{ env.SYSTEM_ID }}.system
+        run: |
+          set -euo pipefail
+          python3 tools/package_public_release.py
+          python3 tools/eplus_dev.py inspect-release --json
+          ls -lh dist
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          name: ${{ steps.tag.outputs.tag }}
+          generate_release_notes: true
+          make_latest: true
+          files: |
+            dist/${{ env.SYSTEM_ID }}.system
+            dist/manifest.json
+            dist/SHA256SUMS.txt

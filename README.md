@@ -44,6 +44,21 @@ supplements, and regressions live under `tools/`; full regeneration uses the
 source tree supplied with `--source` (default: `../structured-modules`).
 The checked-in packs are sufficient for CI validation and packaging.
 
+## Release
+
+Pushing a `major.minor.patch` tag (no `v` prefix) runs the Release workflow. It
+checks that the tag matches the versions in `system.json` and `manifest.json`
+and the download URL, runs the checks above, builds the package, and publishes
+`pf2e-remaster.system`, `manifest.json` and `SHA256SUMS.txt` as a GitHub release.
+
+```sh
+tools/bump-version.sh 0.9.4 --tag
+git push origin main && git push origin 0.9.4
+```
+
+To rebuild a release for an existing tag, run the workflow by hand from the
+Actions tab.
+
 ## Native test installation
 
 The [published 0.9.02 candidate](https://github.com/Saharory/pf2e_remasterd/releases/tag/v0.9.02)
