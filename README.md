@@ -1,33 +1,42 @@
-# PF2E editors, GM tools, and reviewed content
+# Pathfinder 2E Remaster for Encounter+
 
-This contribution extends the existing **PF2E Remaster system** in
-[encounterplus/pf2e](https://github.com/encounterplus/pf2e). The official system's
-current display name is Pathfinder 2E; this work adds editor, presentation,
-reference, and GM-tool functionality to that Remaster baseline.
+Play Pathfinder Second Edition Remaster in Encounter+ with editable character
+sheets and statblocks, a searchable compendium, and GM tools you can open
+during a session.
 
-The tested candidate keeps the separate `pf2e-remaster` identity and version
-`0.9.02`. Adopting the official `pf2e` identity, update channel, and existing
-campaign migration path needs a separate integration decision. See
-[the review and testing guide](REVIEWING.md).
+## Install
 
-## Included changes
+1. Download [`pf2e-remaster.system`](https://github.com/Saharory/pf2e_remasterd/releases/download/v0.9.02/pf2e-remaster.system).
+2. In Encounter+, open **Settings → Import** and select the downloaded file.
+3. Open **Settings → Systems** and select **Pathfinder 2E Remaster**.
 
-- Four-tab creature and character editors with structured skills/Lore, Recall
-  Knowledge, senses, inventory references, attacks, abilities, and spellcasting.
-- Editable item categories, craft requirements, additional details, activations,
-  and variants, with corresponding native previews and statblocks.
-- Variable-action spell casting, printed casting/range/defense/duration fields,
-  map area templates, and native timed, turn-relative, or manual token effects.
-- Editable hazard, vehicle, deity, and ritual mechanics with internal rule links.
-- A bookmarkable Operations Center and an Encounter XP Planner using native
-  experience-award and reference-opening routes.
-- 24 reference tables and 30 native roll tables. The single installer contains
-  18,041 records: 17,359 ORC records, 681 separately identified Rage of Elements
-  OGL records, and one project-authored GM Tool record.
+## Features
+
+- **Characters and creatures.** Edit skills and Lore, senses, inventory,
+  attacks, abilities, and spellcasting in structured sheets. Creature
+  statblocks include Recall Knowledge and links to related rules and spells.
+- **Spells and token effects.** Record variable casting actions, range, defense,
+  and duration. Place map templates for supported spells and configure token
+  effects to expire on a timer, at a turn boundary, or when removed manually.
+- **Items and other statblocks.** Edit item categories, crafting requirements,
+  activations, and variants. Hazards, vehicles, deities, and rituals have
+  dedicated editors and links to related rules.
+- **Compendium and tables.** Look up creatures, spells, items, feats, conditions,
+  and rules in the library. Use 24 reference tables for topics such as DCs,
+  creature building, and treasure, or roll directly from 30 native roll tables.
+- **GM tools.** Use the **PF2E Operations Center** for quick rules lookups and
+  the **Encounter XP Planner** to calculate party budgets and XP, account for
+  weak or elite creatures and hazards, and open Encounter+'s XP award screen.
+
+## Open the Operations Center during play
+
+In **Library → System → Content → PF2E Operations Center**, open the home page
+named **PF2E Operations Center** and tap its bookmark icon. It will then be
+available from **Bookmarks** on the game screen.
 
 ## Build and check
 
-Use Python 3.12+ and Node.js 22+:
+Use Python 3.12+ and Node.js 22+.
 
 ```sh
 python3 -m venv .venv
@@ -37,32 +46,14 @@ python3 -m venv .venv
 .venv/bin/python tools/eplus_dev.py inspect-release --json
 ```
 
-The builder produces `dist/pf2e-remaster.system`, a manifest, a record-count
-summary, and checksums. CI runs these same checks and packaging steps.
-Compendium JSON is generated output. Its converters, catalogs, source
-supplements, and regressions live under `tools/`; full regeneration uses the
-source tree supplied with `--source` (default: `../structured-modules`).
-The checked-in packs are sufficient for CI validation and packaging.
+The build creates `dist/pf2e-remaster.system` from the checked-in compendium
+packs. Converters and source catalogs live under `tools/`. Full compendium
+regeneration uses the source tree supplied with `--source` (default
+`../structured-modules`).
 
-## Native test installation
+## Licensing and attribution
 
-The [published 0.9.02 candidate](https://github.com/Saharory/pf2e_remasterd/releases/tag/v0.9.02)
-contains the same runtime and content as this review branch, apart from a
-whitespace-only cleanup in `types.json`.
-
-1. Download `pf2e-remaster.system`, or build it using the commands above.
-2. In Encounter+, open **Settings → Import** and select the system file.
-3. Open **Settings → Systems** and select **Pathfinder 2E Remaster**.
-4. Use a temporary campaign for the checks in [REVIEWING.md](REVIEWING.md).
-
-To open the Operations Center during play, find its home page under
-**Library → System → Content → PF2E Operations Center**, bookmark that page with
-the ribbon button, then open it from **Bookmarks** on the game screen.
-
-## Attribution
-
-ORC and OGL records retain separate license markers and notices. See
-[CONTENT-LICENSES.md](CONTENT-LICENSES.md), [LEGAL-REVIEW.md](LEGAL-REVIEW.md),
-and the notices under `compendium/`. Existing official assets and added content
-retain their documented attribution. Official distribution clearance remains
-with the upstream maintainer.
+ORC content and the OGL material from *Rage of Elements* carry separate notices.
+See the [content license map](CONTENT-LICENSES.md), the
+[Community Use notice](COMMUNITY-USE-NOTICE.md), and the source notices in
+[`compendium/`](compendium/).
