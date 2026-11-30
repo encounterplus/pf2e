@@ -146,9 +146,9 @@ export function createEncounterPlusHelper(sky, options = {}) {
 
       const systemRow = findElement(
         current.text,
-        /^text.*Description: PF2E Remaster, Value: v\d+\.\d+\.\d+/,
+        /^text.*Description: PF2E, Value: v\d+\.\d+\.\d+/,
       );
-      if (!systemRow) throw new Error("PF2E Remaster system row is not visible");
+      if (!systemRow) throw new Error("PF2E system row is not visible");
       await sky.click({ app: encounterApp, element_index: systemRow.index });
       current = await settle();
 

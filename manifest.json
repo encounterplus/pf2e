@@ -1,13 +1,13 @@
 {
   "id": "pf2e",
-  "name": "Pathfinder 2E Remaster",
+  "name": "Pathfinder 2E",
   "type": "system",
   "version": "0.9.4",
   "description": "A Remaster Pathfinder Second Edition system for Encounter+, with full character sheets and structured editors. Install the Pathfinder 2E Remaster Content module for rules content.",
   "content": "Encounter+ system definitions only. Rules content is distributed separately in the pf2e-content module.",
   "download": "https://github.com/encounterplus/pf2e/releases/download/0.9.4/pf2e.system",
   "repository": "https://github.com/encounterplus/pf2e",
-  "website": "https://github.com/Saharory/pf2e_remasterd",
+  "website": "https://paizo.com/pathfinder",
   "authors": [
     {
       "name": "Encounter+ community"
@@ -19,5 +19,13 @@
   ],
   "compatibility": {
     "minimum": "5.0.4"
-  }
+  },
+  "recommends": [
+    {
+      "id": "pf2e-content",
+      "type": "module",
+      "manifest": "https://github.com/encounterplus/pf2e-content/releases/latest/download/manifest.json",
+      "reason": "Free ORC rules content like creatures, spells, items and conditions, plus the GM Operations Center and Encounter XP Planner."
+    }
+  ]
 }
