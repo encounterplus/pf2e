@@ -12,7 +12,6 @@
 *.sqlite3
 
 # Private source material and build products never belong in the repository.
-# The reviewed ORC compendium under compendium/ is intentionally tracked.
 modules/
 content/
 generated/

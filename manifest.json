@@ -1,11 +1,11 @@
 {
-  "id": "pf2e-remaster",
+  "id": "pf2e",
   "name": "Pathfinder 2E Remaster",
   "type": "system",
-  "version": "0.9.3",
-  "description": "A Remaster-focused Pathfinder Second Edition system for Encounter+, with complete character, rules-reference, a bookmarkable GM Operations Center, and encounter-planning support.",
-  "content": "Encounter+ system definitions, project-authored GM tools, 22 reviewed ORC rules packs, and separately marked Rage of Elements OGL 1.0a records in one installer.",
-  "download": "https://github.com/encounterplus/pf2e/releases/download/0.9.3/pf2e-remaster.system",
+  "version": "0.9.4",
+  "description": "A Remaster Pathfinder Second Edition system for Encounter+, with full character sheets and structured editors. Install the Pathfinder 2E Remaster Content module for rules content.",
+  "content": "Encounter+ system definitions only. Rules content is distributed separately in the pf2e-content module.",
+  "download": "https://github.com/encounterplus/pf2e/releases/download/0.9.4/pf2e.system",
   "repository": "https://github.com/encounterplus/pf2e",
   "website": "https://github.com/Saharory/pf2e_remasterd",
   "authors": [

@@ -1,35 +1,24 @@
 # Publication and licensing review
 
-Status: **ORC and OGL datasets reviewed; inherited system assets still on hold**
+Status: **inherited system assets still on hold**. The ORC content review is in
+the pf2e-content repository.
 
 This document records a conservative publication boundary. It is not legal
 advice. Policies and licenses can change, so their current text must be checked
 again immediately before release.
 
-## Recommended package split
+## Package split
 
-1. **Community system package** — one installer containing schemas, forms,
-   views, styling, scripts, generic Remaster mechanics, and the merged content
-   from every reviewed source pack. ORC and OGL records keep explicit
-   record-level license markers, and the package carries both complete notice
-   sets. Aggregation does not relicense either dataset.
-2. **Per-book ORC sources** — `compendium/packs` remains split by publication
-   for review, attribution, rebuilding, and optional maintainer test packages;
-   the normal community release does not install these alongside the merged
-   system content because that would duplicate entity IDs.
-3. **OGL source pack** — `compendium/ogl-packs/rage-of-elements` remains
-   isolated in the repository for validation and attribution even though its
-   records are bundled into the single user-facing system installer.
+1. **This game system** — schemas, forms, views, styling, scripts and
+   migrations. It contains no rules records.
+2. **pf2e-content** (`encounterplus/pf2e-content`) — the reviewed ORC rules
+   records, the Operations Center pages and the Encounter XP Planner record,
+   with the complete ORC notice set. Its LEGAL-REVIEW.md covers the ORC
+   review, reference sites and staging data.
+3. **Rage of Elements (OGL 1.0a)** — maintained and distributed separately.
 4. **Personal source modules** — content generated from purchased books,
    including extracted prose or art. These remain private and must not be
    committed or distributed.
-5. **Experimental/personal features** — Remote Play and campaign-specific
-   additions can live on a separate branch or in an optional add-on after the
-   public base is stable.
-
-The *Rage of Elements* source remains isolated under OGL 1.0a in
-`compendium/ogl-packs`; it is not included in the ORC pack directory or
-relicensed as ORC content.
 
 ## Current legal constraints
 
@@ -66,62 +55,6 @@ The exact notice required by the policy as of the review date is:
 The repository notice includes a monitored GitHub contact. Keep that contact
 current, and do not claim Paizo or Encounter+ endorsement.
 
-### ORC Remaster rules
-
-The ORC License covers functional game expressions such as rules, statblocks,
-traits, classes, spells, actions, equipment mechanics, and character-sheet
-methods when they are Licensed Material. It excludes Reserved Material such as
-trademarks, trade dress, visual art, settings, locations, plots, characters,
-organizations, and other protected proper-name material unless separately
-licensed.
-
-Any public module containing ORC Licensed Material needs the ORC Required
-Notice, good-faith attribution to upstream licensors/creators, a Reserved
-Material statement, and a statement identifying any expressly designated
-Licensed Material. Do not relicense OGL-only material as ORC content.
-
-### OGL legacy material
-
-OGL content and ORC content require separate compliance paths. The
-Remaster-compatible *Rage of Elements* records therefore retain explicit
-OGL 1.0a markers inside the aggregate system archive. That archive includes
-the complete OGL 1.0a text, upstream Section 15 COPYRIGHT NOTICE, an Open Game
-Content designation, a Product Identity designation, and a license map. The
-records are never marked as ORC Licensed Material. Other OGL sources remain
-excluded unless they receive the same source-specific review.
-
-### Reference sites and structured staging data
-
-Archives of Nethys publishes Paizo material under its own Community Use/OGL
-notices and extensive source credits. Its public availability does not mean
-that the site's compiled database, presentation, or API can automatically be
-republished under an arbitrary software license. A public builder should fetch
-only material independently permitted by the applicable Paizo/ORC/OGL terms,
-retain source attribution, and avoid redistributing an AoN cache.
-
-The private staging data used during development contained source-site IDs and
-text extracted from owned PDFs. The public builder removes those fields and
-publishes only the resulting ORC game mechanics and functional rules text. It
-does not redistribute a source-site database or cache.
-
-The PF2E for Foundry VTT project licenses its HTML/CSS/JavaScript under Apache
-2.0, but its Pathfinder compendium content and art rely on separate Paizo and
-Foundry licensing arrangements. The public packs therefore contain no Foundry
-IDs, UUIDs, macros, art, or Foundry attribution claims.
-
-### Public ORC content status
-
-The ORC source allowlist currently contains 22 books whose Remaster editions
-are identified as ORC releases. `Rage of Elements` is excluded from those ORC
-packs and distributed separately under OGL 1.0a. Deity narrative,
-creature/ancestry lore, class introductions,
-setting prose, and background story prompts are also excluded as Reserved
-Material or conservative publication holds.
-
-The generated tree is checked for private extraction fields, email/watermark
-patterns, Foundry identifiers and macros, deity records, license-boundary
-errors, malformed collections, and missing source-specific notices.
-
 ## Asset hold
 
 The current base inherits fonts, textures, a banner, and icons from the
@@ -143,9 +76,5 @@ Before a public release, either:
 - [ ] Paizo trade-dress review completed for inherited system assets
 - [x] current Community Use notice included and visible
 - [x] project contact method included
-- [x] ORC notices generated per ORC module; OGL-only source excluded from ORC packs
-- [x] complete OGL 1.0a notice and Section 15 attribution included with the separately marked *Rage of Elements* records
-- [x] ORC source author attribution included
-- [x] public compendium scan rejects PDFs, watermarks, private fields, source-site IDs, and campaign data
 - [x] no claim of endorsement by Paizo, Encounter+, Foundry, or Archives of Nethys
 - [x] clean-room archive inspection passes before uploading a release

@@ -10,7 +10,5 @@ For more information about Paizo Inc. and Paizo products, visit paizo.com.
 Contact: [Saharory on GitHub](https://github.com/Saharory).
 
 This notice applies to descriptive references to Paizo-owned names and marks.
-The game mechanics and functional rules text in `compendium/packs` are
-separately licensed under the ORC License; see `compendium/ORC-NOTICE.md`.
-The *Rage of Elements* mechanics in `compendium/ogl-packs` are separately
-licensed under OGL 1.0a; see `compendium/OGL-1.0a.txt`.
+This system contains no rules content. Rules content is distributed in the
+separate pf2e-content module, which carries its own ORC notice.

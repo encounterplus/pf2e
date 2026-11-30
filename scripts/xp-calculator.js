@@ -12,7 +12,7 @@
   var BASE_BUDGETS = { trivial: 40, low: 60, moderate: 80, severe: 120, extreme: 160 };
   var CHARACTER_ADJUSTMENTS = { trivial: 10, low: 20, moderate: 20, severe: 30, extreme: 40 };
   var THREATS = ["trivial", "low", "moderate", "severe", "extreme"];
-  var STORAGE_KEY = "pf2e-remaster.encounter-xp-calculator.v1";
+  var STORAGE_KEY = "pf2e.encounter-xp-calculator.v1";
 
   function integer(value, fallback) {
     var parsed = Number(value);

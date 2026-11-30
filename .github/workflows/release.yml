@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 env:
-  SYSTEM_ID: pf2e-remaster
+  SYSTEM_ID: pf2e
 
 jobs:
   release:
@@ -84,7 +84,7 @@ jobs:
       - name: Install development checks
         run: python3 -m pip install -r requirements-dev.txt
 
-      - name: Validate system definitions and public content
+      - name: Validate system definitions
         run: python3 tools/eplus_dev.py check --json
 
       - name: Build ${{ env.SYSTEM_ID }}.system

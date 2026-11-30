@@ -5,7 +5,6 @@ const test = require('node:test');
 
 const root = path.resolve(__dirname, '..');
 const stylesheet = fs.readFileSync(path.join(root, 'styles', 'default.css'), 'utf8');
-const pages = fs.readFileSync(path.join(root, 'pages.json'), 'utf8');
 
 const palette = {
   page: '#181716',
@@ -33,7 +32,6 @@ test('uses the palette for the XP planner and Operations Center', () => {
   assert.match(stylesheet, /--ops-panel:\s*#22201f;/);
   assert.match(stylesheet, /--ops-green:\s*#d2b66f;/);
   assert.match(stylesheet, /--ops-link:\s*#68b5d2;/);
-  assert.match(pages, /--ops-paper:\s*#181716;/);
 });
 
 test('preserves informational rarity and trait colors', () => {
