@@ -1,15 +1,30 @@
+![Pathfinder 2E game system for Encounter+](pf2e-banner.png)
+
 # Pathfinder 2E game system for Encounter+
 
-The Pathfinder Second Edition Remaster game system (`pf2e`) for Encounter+:
-entity and type definitions, character and creature sheets, native editors,
-views, styles, scripts and migrations.
+The Pathfinder Second Edition game system (`pf2e`) for Encounter+, built for
+the Remaster rules: entity and type definitions, character and creature
+sheets, native editors, views, styles, scripts and migrations.
 
 The system contains no rules content. Rules, creatures, spells, items, the GM
 Operations Center and the Encounter XP Planner are in the
-[pf2e-content](https://github.com/encounterplus/pf2e-content) module. The
-system's combat status menu, for example, lists the module's conditions, so
-install the module alongside the system. *Rage of Elements* (OGL 1.0a) is
-distributed separately as its own module.
+[Pathfinder 2E Remaster Content](https://github.com/encounterplus/pf2e-content)
+module (`pf2e-content`).
+
+## Installing
+
+Install the system from **Settings → Package Manager → Systems**, or download
+`pf2e.system` from the
+[latest release](https://github.com/encounterplus/pf2e/releases/latest) and
+import it with **Settings → Import**.
+
+The system's package recommends the content module, so the system's screen in
+the System Manager lists it under **Additional Content**, where it can be
+installed and updated. Install it alongside the system: the combat status
+menu, for example, lists the module's conditions and is empty without it.
+
+*Rage of Elements* is OGL 1.0a content and is not in the content module. It is
+maintained separately as its own module.
 
 ## Features
 
@@ -39,8 +54,9 @@ runs the Node regression tests in `tests/`. The builder produces
 fails if the archive contains any content collection. CI runs the same steps.
 
 The content module's contract tests read this system's forms, views and
-types, so a change here can break them: run `python3 tools/check.py` in
-`pf2e-content` after changing a form, view, type or the XP calculator.
+types, and its CI checks out this repository's `main` branch. A change here
+can break them: run `python3 tools/check.py` in `pf2e-content` after changing
+a form, view, type or the XP calculator.
 
 ## Release
 
@@ -56,6 +72,12 @@ git push origin main && git push origin 0.9.5
 
 To rebuild a release for an existing tag, run the workflow by hand from the
 Actions tab.
+
+The `recommends` entry in `manifest.json` points at the content module's
+latest manifest, so it doesn't change between releases. When a release
+changes the shape of content records, push `main` first, release a matching
+`pf2e-content` version (its `systemVersion` set to this release), then push
+this tag.
 
 ## Attribution
 
