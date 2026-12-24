@@ -6,8 +6,8 @@
 [**{{'Creature.RecallKnowledge'|l}}**](/action/recall-knowledge-player-core){% if data.recallKnowledge.entries %}—{% for entry in data.recallKnowledge.entries %}{{entry.subject|map: 'Trait'}}{% if entry.skills %} ({% for skill in entry.skills %}[{{skill|map: 'Skill'}}](/rule/{{skill}}-skill-player-core){% if not forloop.last %}, {% endif %}{% endfor %}){% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}{% else %}{% if data.recallKnowledge.subjects %}—{% for subject in data.recallKnowledge.subjects %}{{subject|map: 'Trait'}}{% if not forloop.last %}, {% endif %}{% endfor %}{% if data.recallKnowledge.skills %} ({% for skill in data.recallKnowledge.skills %}[{{skill|map: 'Skill'}}](/rule/{{skill}}-skill-player-core){% if not forloop.last %}, {% endif %}{% endfor %}){% endif %}{% endif %}{% endif %}: DC {{data.recallKnowledge.dc}}
 {% endif %}
 
-{% if data.languages %}
-[**{{'Creature.Languages'|l}}**](/rule/languages-rules-2080) {% for language in data.languages %}[{{language|map: 'Language'}}](/language/{{language}}){% if not forloop.last %}, {% endif %}{% endfor %}{% if data.languagesDetails %}; {{data.languagesDetails}}{% endif %}
+{% if data.languages or data.languagesDetails %}
+[**{{'Creature.Languages'|l}}**](/rule/languages-rules-2080) {% for language in data.languages %}{% if language == 'orvian' or language == 'rasu' %}{{language|map: 'Language'}}{% else %}[{{language|map: 'Language'}}](/language/{{language}}){% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}{% if data.languagesDetails %}{% if data.languages %}; {% endif %}{{data.languagesDetails}}{% endif %}
 {% endif %}
 
 {% if data.skillsEditor.skills or data.skillsEditor.loreSkills %}
