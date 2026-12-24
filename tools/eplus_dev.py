@@ -21,6 +21,8 @@ import zipfile
 from pathlib import Path
 from typing import Any, Iterable
 
+from package_public_release import component_inventory, package_notices
+
 
 REPO = Path(__file__).resolve().parents[1]
 DEFAULT_TARGET = (
@@ -37,7 +39,6 @@ SYSTEM_FILES = {
     "types.json",
     "collections.json",
     "filters.json",
-    "COMMUNITY-USE-NOTICE.md",
 }
 SYSTEM_DIRS = {
     "assets",
@@ -188,6 +189,7 @@ def definition_files() -> list[Path]:
 
 def sync_files() -> list[Path]:
     files = [REPO / name for name in sorted(SYSTEM_FILES) if (REPO / name).is_file()]
+    files.extend(REPO / name for name in package_notices())
     for directory in sorted(SYSTEM_DIRS):
         root = REPO / directory
         if not root.is_dir():
@@ -438,9 +440,18 @@ def inspect_release(dist: Path) -> dict[str, Any]:
             junk = clean_zip_names(names)
             if junk:
                 errors.append(f"system archive contains macOS junk: {junk[:3]}")
-            for required_name in ("system.json", "manifest.json", "COMMUNITY-USE-NOTICE.md"):
+            for required_name in ("system.json", "manifest.json"):
                 if required_name not in names:
                     errors.append(f"system archive missing {required_name}")
+            try:
+                for name in package_notices():
+                    if name not in names or bundle.read(name) != (REPO / name).read_bytes():
+                        errors.append(f"missing or changed package notice: {name}")
+                for name, evidence in component_inventory().items():
+                    if name not in names or hashlib.sha256(bundle.read(name)).hexdigest() != evidence["sha256"]:
+                        errors.append(f"check license for missing or changed component: {name}")
+            except (OSError, ValueError) as exc:
+                errors.append(str(exc))
             if "module.json" in names:
                 errors.append("system archive contains module installer metadata")
             content = sorted(

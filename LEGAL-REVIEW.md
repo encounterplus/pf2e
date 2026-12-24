@@ -1,80 +1,71 @@
 # Publication and licensing review
 
-Status: **inherited system assets still on hold**. The ORC content review is in
-the pf2e-content repository.
+**Review status**
 
-This document records a conservative publication boundary. It is not legal
-advice. Policies and licenses can change, so their current text must be checked
-again immediately before release.
+No separate agreement is assumed. Use [Paizo's Community Use terms](https://paizo.com/licenses/communityuse)
+only after checking the actual distributor, monetization, access and notice
+requirements. The [compatibility FAQ](https://paizo.com/licenses/compatibility/faq)
+also matters for the banner. An existing notice alone does not settle eligibility.
 
-## Package split
+Run `python tools/review_licenses.py` to inventory the current builder inputs in
+`generated/license-review/inventory.csv`. The accompanying `components.zip`
+contains only matched third-party files and [their notices](licenses/README.md).
+It has no installer metadata. The system builder also includes these notices
+and their index. Release inspection checks the archived notices and verifies
+the covered files against [their recorded hashes](licenses/inventory.json).
+Review new versions before updating this inventory.
 
-1. **This game system** — schemas, forms, views, styling, scripts and
-   migrations. It contains no rules records.
-2. **pf2e-content** (`encounterplus/pf2e-content`) — the reviewed ORC rules
-   records, the Operations Center pages and the Encounter XP Planner record,
-   with the complete ORC notice set. Its LEGAL-REVIEW.md covers the ORC
-   review, reference sites and staging data.
-3. **Rage of Elements (OGL 1.0a)** — maintained and distributed separately.
-4. **Personal source modules** — content generated from purchased books,
-   including extracted prose or art. These remain private and must not be
-   committed or distributed.
+Community volunteers maintain this free system independently of the app.
+The app offers paid features including map editing and remote play. [QBIT, s.r.o.](https://www.encounter.plus/terms/)
+operates the app. Confirm the package distributor and its eligibility
+under [Community Use requirements 1 and 6](https://downloads.paizo.com/CommunityUsePolicy.pdf).
+The README and installer provide a [system issue tracker](https://github.com/encounterplus/pf2e/issues)
+and separate [app support](https://www.encounter.plus/support/).
+Release inspection checks the packaged Community Use notice against the source.
 
-## Current legal constraints
+Before preparing a release
 
-### Encounter+ upstream code
+- Review the publisher’s use of names, marks and the banner separately.
+- The PF2e lead confirmed the system assets and fonts. The review did
+  not independently verify each asset license. Keep the banner and marks
+  separate from that confirmation.
+- Keep existing language codes readable as mechanical labels. Azlanti and
+  Nagaji are also needed for restored creature lists. The content review
+  traced [Orvian](https://2e.aonprd.com/Languages.aspx?ID=120) to *Rage of
+  Elements* and [Rasu](https://2e.aonprd.com/Languages.aspx?ID=82) to
+  *The Mwangi Expanse* p. 107. Neither entry ships in the Remaster module.
+  Keep both selectable as plain text. The labels are descriptive references
+  under review, outside the grant claimed for adapted mechanics.
+- Apply the same notice checks to any replacement assets.
 
-This work is derived from `https://github.com/encounterplus/pf2e` at commit
-`832d839211c5d0354c8af2e85d7d9f938c1ff0dc`. No explicit license file was
-present in that repository when this review was performed. Public visibility
-does not by itself grant a general redistribution or relicensing right.
+## Rules carried by the system
 
-Before publishing binaries or a stand-alone copy, obtain clarification from
-the Encounter+ maintainer about the license for the system code and assets.
-Preserving the upstream Git history and attribution is required regardless.
+The system and the compendium can be installed separately. The system
+packages its own [ORC notice](ORC-NOTICE.md). It credits the following
+printed sources using the author lists from their ORC notices.
 
-### Paizo Community Use Policy
+- Player Core p. 95 and Player Core 2 p. 57 show the proficiency wording
+  used in `views/class.json`.
+- GM Core pp. 75–76 and 99 cover the budget, party size, creature XP and
+  hazard XP calculations in `scripts/xp-calculator.js`.
+- Monster Core pp. 6–7 cover the elite and weak adjustments used as
+  encounter inputs.
 
-Paizo's Community Use Policy can cover freely available, non-commercial tools
-and digital material that use Paizo intellectual property. A compliant project
-must remain free and accessible without a paywall or unrelated access hurdles,
-must carry Paizo's current required notice, must reproduce applicable author or
-artist credits, and must provide visible up-to-date project contact
-information. The policy also prohibits copying Paizo's trade dress.
+The release check compares the archived notice with the source file.
+The notice addresses the game mechanics only. Code rights, names, fonts,
+images and distribution terms remain separate checks.
 
-The exact notice required by the policy as of the review date is:
+## System code and distribution
 
-> Pathfinder Second Edition Remaster system for Encounter+ uses trademarks
-> and/or copyrights owned by Paizo Inc., used under Paizo's Community Use
-> Policy (paizo.com/licenses/communityuse). We are expressly prohibited from
-> charging you to use or access this content. Pathfinder Second Edition
-> Remaster system for Encounter+ is not published, endorsed, or specifically
-> approved by Paizo. For more information about Paizo Inc. and Paizo products,
-> visit paizo.com.
+The community adaptation builds on the [upstream system](https://github.com/encounterplus/pf2e/tree/832d839211c5d0354c8af2e85d7d9f938c1ff0dc).
+The source review through [43ea8a6](https://github.com/encounterplus/pf2e/tree/43ea8a6)
+found no general license for the inherited system code. The PF2e lead
+confirmed permission for this project’s use of that code. Keep the upstream
+credits and notices. This confirmation grants no additional rights to
+downstream projects. The rules and [component licenses](licenses/README.md)
+cover only the material they identify.
 
-The repository notice includes a monitored GitHub contact. Keep that contact
-current, and do not claim Paizo or Encounter+ endorsement.
-
-## Asset hold
-
-The current base inherits fonts, textures, a banner, and icons from the
-Encounter+ upstream repository. No asset-license inventory accompanied that
-repository. In particular, font files named FF Good, Gin, Sabon, and Taroca
-must not be assumed redistributable. Book-like backgrounds and borders also
-need review against the Community Use Policy's trade-dress restriction.
-
-Before a public release, either:
-
-- obtain and document redistribution permission for each asset; or
-- replace it with an original or clearly open-licensed equivalent and record
-  its license and source in an asset manifest.
-
-## Publication checklist
-
-- [ ] Encounter+ upstream code license confirmed in writing or in-repository
-- [ ] every bundled font and image has a documented redistribution license
-- [ ] Paizo trade-dress review completed for inherited system assets
-- [x] current Community Use notice included and visible
-- [x] project contact method included
-- [x] no claim of endorsement by Paizo, Encounter+, Foundry, or Archives of Nethys
-- [x] clean-room archive inspection passes before uploading a release
+The system has its own repository, release manifest and installer. A catalog
+recommendation connects it to the separately maintained content download.
+Neither that listing nor a contribution to the upstream project establishes
+Paizo approval. Verify the distributor's own permissions for each release.

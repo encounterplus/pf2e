@@ -3,17 +3,14 @@
   "name": "Pathfinder 2E",
   "type": "system",
   "version": "0.9.4",
-  "description": "A Remaster Pathfinder Second Edition system for Encounter+, with full character sheets and structured editors. Install the Pathfinder 2E Remaster Content module for rules content.",
-  "content": "Encounter+ system definitions only. Rules content is distributed separately in the pf2e-content module.",
+  "description": "Free, unofficial Pathfinder Second Edition system maintained by community volunteers. Includes sheets, editors and encounter tools. The rules compendium is a separate download.",
+  "content": "System definitions and tools only. The optional content module is released separately.",
   "download": "https://github.com/encounterplus/pf2e/releases/download/0.9.4/pf2e.system",
   "repository": "https://github.com/encounterplus/pf2e",
-  "website": "https://paizo.com/pathfinder",
+  "website": "https://github.com/encounterplus/pf2e",
   "authors": [
     {
-      "name": "Encounter+ community"
-    },
-    {
-      "name": "Saharory and contributors",
+      "name": "Saharory and community contributors",
       "url": "https://github.com/Saharory"
     }
   ],

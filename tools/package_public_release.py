@@ -30,7 +30,6 @@ SYSTEM_FILES = {
     "collections.json",
     "filters.json",
     "pf2e-banner.png",
-    "COMMUNITY-USE-NOTICE.md",
 }
 SYSTEM_DIRS = {
     "assets",
@@ -87,7 +86,33 @@ def visible_files(directory: Path) -> Iterable[Path]:
         yield path
 
 
+def component_inventory() -> dict:
+    return json.loads((REPO / "licenses/inventory.json").read_text(encoding="utf-8"))
+
+
+def package_notices() -> list[str]:
+    """Select the applicable notices only. Never ship review drafts or the inventory."""
+    inventory = component_inventory()
+    if not inventory:
+        raise ValueError("Empty third-party inventory")
+    files = {"COMMUNITY-USE-NOTICE.md", "ORC-NOTICE.md", "licenses/README.md"}
+    for component, evidence in inventory.items():
+        if not evidence["notices"]:
+            raise ValueError(f"No license recorded for {component}")
+        for filename in evidence["notices"]:
+            if Path(filename).name != filename or not filename.endswith(".txt"):
+                raise ValueError(f"Invalid license path for {component}: {filename}")
+            files.add("licenses/" + filename)
+    for name in sorted(files):
+        if not (REPO / name).is_file() or not (REPO / name).read_bytes().strip():
+            raise ValueError(f"Missing or empty package notice: {name}")
+    return sorted(files)
+
+
 def system_source_files() -> Iterable[tuple[Path, str]]:
+    for name in package_notices():
+        yield REPO / name, name
+
     for name in sorted(SYSTEM_FILES):
         path = REPO / name
         if path.is_file():

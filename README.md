@@ -2,11 +2,17 @@
 
 # Pathfinder 2E game system for Encounter+
 
-The Pathfinder Second Edition game system (`pf2e`) for Encounter+, built for
-the Remaster rules: entity and type definitions, character and creature
-sheets, native editors, views, styles, scripts and migrations.
+Saharory and other community volunteers maintain this free, unofficial
+game system independently of the Encounter+ app team. Paizo does not
+publish, sponsor or endorse it. [Report a system issue](https://github.com/encounterplus/pf2e/issues)
+or see the [Community Use notice](COMMUNITY-USE-NOTICE.md).
 
-The system contains no rules content. Rules, creatures, spells, items, the GM
+The `pf2e.system` download provides character and creature sheets, native
+editors, views, scripts and migrations for the Remaster rules. It has
+its own release and requires no paid Encounter+ features to install.
+
+The system implements [rules for sheets and encounter calculations](ORC-NOTICE.md).
+The compendium records for rules, creatures, spells, items, the GM
 Operations Center and the Encounter XP Planner are in the
 [Pathfinder 2E Remaster Content](https://github.com/encounterplus/pf2e-content)
 module (`pf2e-content`).
@@ -81,6 +87,6 @@ this tag.
 
 ## Attribution
 
-See [COMMUNITY-USE-NOTICE.md](COMMUNITY-USE-NOTICE.md) and
-[LEGAL-REVIEW.md](LEGAL-REVIEW.md). The Remaster implementation was
-contributed by Saharory and contributors.
+See the [rules credits](ORC-NOTICE.md), [third-party notices](licenses/README.md)
+and [distribution review](LEGAL-REVIEW.md). For issues with the app itself,
+contact [Encounter+ support](https://www.encounter.plus/support/).
