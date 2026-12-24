@@ -4,7 +4,7 @@
 
 {% if data.deityDirectiveFormat == 'text' or data.anathemaText != nil %}{% if data.anathemaText %}**Anathema** {{data.anathemaText}}{% endif %}{% else %}{% if data.anathema %}**Anathema** {% for value in data.anathema %}{% if value in data.deityReferenceKeys.anathema %}{% for reference in data.deityReferences.anathema %}{% if reference.value == value %}{{reference.text}}{% endif %}{% endfor %}{% else %}{{value}}{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}{% endif %}{% endif %}
 
-{% if data.divineAttribute %}[**Divine Attribute**](/background/raised-by-belief-player-core) {% for value in data.divineAttribute %}{{value|map: 'DeityAttribute'}}{% if not forloop.last %}; {% endif %}{% endfor %}{% endif %}
+{% if data.divineAttribute %}**Divine Attribute** {% for value in data.divineAttribute %}{{value|map: 'DeityAttribute'}}{% if not forloop.last %}; {% endif %}{% endfor %}{% endif %}
 
 {% if data.divineAttributeNotes %}**Divine Attribute Notes** {{data.divineAttributeNotes}}{% endif %}
 

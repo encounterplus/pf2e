@@ -47,7 +47,7 @@
           <tr><th>Anathema</th><td>{% markdown -%}{% for value in data.anathema %}{% if value in data.deityReferenceKeys.anathema %}{% for reference in data.deityReferences.anathema %}{% if reference.value == value %}{{reference.text}}{% endif %}{% endfor %}{% else %}{{value}}{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}{% endmarkdown %}</td></tr>
           {% endif %}{% endif %}
           {% if data.divineAttribute %}
-          <tr><th><a href="/background/raised-by-belief-player-core">Divine Attribute</a></th><td>{% markdown -%}{% for value in data.divineAttribute %}{{value|map: 'DeityAttribute'}}{% if not forloop.last %}; {% endif %}{% endfor %}{% endmarkdown %}</td></tr>
+          <tr><th>Divine Attribute</th><td>{% markdown -%}{% for value in data.divineAttribute %}{{value|map: 'DeityAttribute'}}{% if not forloop.last %}; {% endif %}{% endfor %}{% endmarkdown %}</td></tr>
           {% endif %}
           {% if data.divineAttributeNotes %}<tr><th>Divine Attribute Notes</th><td>{{data.divineAttributeNotes|md}}</td></tr>{% endif %}
           {% if data.clericFont %}
